@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <title>WebCrawler | Research workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="WebCrawler home"><span class="brand-mark" aria-hidden="true">✳</span><span>WebCrawler<small>RESEARCH WORKSPACE</small></span></a>
+    <nav aria-label="Workspace">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span aria-hidden="true">◫</span> Overview</button>
+      <button class="nav-item" data-view="research"><span aria-hidden="true">✧</span> Research</button>
+      <button class="nav-item" data-view="gallery"><span aria-hidden="true">▧</span> Image library</button>
+    </nav>
+    <section class="sites" aria-labelledby="sites-title">
+      <div class="side-label" id="sites-title">CACHED SITES <span id="site-count"></span></div>
+      <div id="sites"></div>
+    </section>
+    <div class="side-footer"><i></i> Local workspace <span>127.0.0.1</span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div><span class="breadcrumb">Workspace <b>/</b> </span><strong id="view-title">Overview</strong></div>
+      <button class="button primary" id="new-crawl"><span aria-hidden="true">＋</span> New crawl</button>
+    </header>
+    <div class="workspace">
+      <div id="notice" role="status" hidden></div>
+      <section id="overview" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><i></i> MULTIMODAL WEB RESEARCH</div>
+            <h1>Website research<br>with evidence</h1>
+            <p>Crawl, index, and ask questions about websites. Inspect the passages and images behind each answer.</p>
+            <div class="hero-actions">
+              <button class="button primary" data-view="research">Ask a question <span aria-hidden="true">↗</span></button>
+              <button class="button subtle" data-view="gallery">Browse images</button>
+            </div>
+          </div>
+          <div class="pipeline" aria-label="Pipeline stages">
+            <div class="orbit outer"></div><div class="orbit inner"></div>
+            <span class="orbit-point point-a"></span><span class="orbit-point point-b"></span><span class="orbit-point point-c"></span>
+            <div class="pipeline-core" aria-hidden="true">✳</div>
+            <span class="pipeline-label crawl-label"><b>◉</b> Crawl</span>
+            <span class="pipeline-label index-label"><b>◇</b> Index</span>
+            <span class="pipeline-label retrieve-label"><b>✧</b> Retrieve</span>
+            <span class="pipeline-label answer-label"><b>↗</b> Answer</span>
+          </div>
+        </div>
+        <section class="collection" aria-labelledby="collection-title">
+          <div class="section-heading">
+            <div><div class="eyebrow">ACTIVE COLLECTION</div><h2 id="collection-title">Select a site</h2></div>
+            <span class="status-chip" id="cache-state" hidden></span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span><i aria-hidden="true">▤</i> Crawled pages</span><strong id="page-count">—</strong></div>
+            <div class="metric"><span><i aria-hidden="true">▧</i> Saved images</span><strong id="image-count">—</strong></div>
+            <div class="metric"><span><i aria-hidden="true">◴</i> Text cache</span><strong id="text-size">—</strong></div>
+          </div>
+        </section>
+        <section class="preview-section" aria-labelledby="preview-title">
+          <div class="section-heading"><h2 id="preview-title">Image preview</h2><button class="text-button" data-view="gallery">View library <span aria-hidden="true">↗</span></button></div>
+          <div id="preview" class="image-grid"></div>
+        </section>
+      </section>
+      <section id="research" class="view" hidden>
+        <div class="page-heading"><div class="eyebrow">RESEARCH</div><h1>Ask the collection</h1><p>Search a crawled site and inspect the evidence retrieved for Gemini.</p></div>
+        <div class="research-grid">
+          <div class="panel dialogue">
+            <div class="panel-heading"><div><h2>Conversation</h2><p class="current-domain"></p></div><button class="text-button" id="clear-chat">Clear</button></div>
+            <div id="conversation" aria-live="polite"></div>
+            <form id="question-form">
+              <label for="question" class="sr-only">Question about the selected site</label>
+              <textarea id="question" rows="2" maxlength="2000" placeholder="Ask about this website…" required></textarea>
+              <button class="button primary" id="ask" type="submit">Ask <span aria-hidden="true">↗</span></button>
+            </form>
+          </div>
+          <aside class="panel evidence">
+            <div class="panel-heading"><div><h2>Retrieved evidence</h2><p id="engine">Semantic matches</p></div></div>
+            <div id="evidence"></div>
+          </aside>
+        </div>
+      </section>
+      <section id="gallery" class="view" hidden>
+        <div class="page-heading"><div class="eyebrow">IMAGE LIBRARY</div><h1>Crawled images</h1><p class="current-domain"></p></div>
+        <div class="gallery-tools">
+          <label for="image-search" class="sr-only">Filter images</label>
+          <input id="image-search" type="search" placeholder="Filter by description or source…">
+          <span id="gallery-count" role="status"></span>
+        </div>
+        <div id="gallery-images" class="image-grid"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="crawl-dialog">
+    <form id="crawl-form">
+      <div class="panel-heading"><div><h2>Configure a crawl</h2><p>Collect pages and build a searchable index.</p></div><button class="icon-button" type="button" id="close-crawl" aria-label="Close crawl setup">×</button></div>
+      <div class="form-fields">
+        <label>Website URL<input id="url" placeholder="https://example.com" maxlength="2048" required></label>
+        <label>Content source<select id="crawl-mode"><option value="fresh">Fresh crawl with Apify</option><option value="cached">Use cached pages</option></select></label>
+        <label id="page-field">Page limit<input id="pages" type="number" min="1" max="100" value="75" required></label>
+        <label>Vector engine<select id="vector-engine"><option value="local">Local NumPy</option><option value="cloud">Pinecone with local fallback</option></select></label>
+        <button class="button primary" type="submit">Start pipeline <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="image-dialog">
+    <div class="panel-heading"><h2 id="image-title">Saved image</h2><button class="icon-button" aria-label="Close image" id="close-image">×</button></div>
+    <img id="full-image" alt="">
+    <a id="image-source" class="text-button" target="_blank" rel="noopener noreferrer">Open source page ↗</a>
+  </dialog>
+</body>
+</html>
