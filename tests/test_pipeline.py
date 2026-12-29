@@ -10,6 +10,8 @@ from unittest.mock import Mock, patch
 
 from langchain_core.documents import Document
 import langchain_text_splitters
+# Import before patch.dict restores sys.modules so NumPy's native modules stay loaded.
+import numpy as np
 
 
 def load_pipeline():
@@ -32,6 +34,10 @@ URL = "https://example.org"
 
 
 class PipelineTests(unittest.TestCase):
+    def test_pipeline_keeps_numpy_registered(self):
+        self.assertIs(sys.modules.get("numpy"), np)
+        self.assertIs(pipeline.np, np)
+
     def substitute(self, replacement):
         value = replacement.start()
         self.addCleanup(replacement.stop)
