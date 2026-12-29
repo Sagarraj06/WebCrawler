@@ -2,6 +2,17 @@
 
 > **An advanced, production-grade Retrieval-Augmented Generation (RAG) system that crawls live websites using headless browsers, extracts rich text and visual imagery, indexes semantic representations into a domain-isolated vector database (Local NumPy or Pinecone Cloud), and delivers factual, image-grounded answers via Google Gemini.**
 
+## Running the unit tests
+
+From the repository root, use a virtual environment and run
+
+```sh
+python -m pip install -r requirements-test.txt
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the same suite on pushes and pull requests. After installation, tests run offline using temporary storage and simulated API clients and embeddings. They verify extraction, chunking, cache behavior, cosine ranking and prompt assembly. Live retrieval accuracy and timing require separate benchmarks.
+
 ---
 
 ## Browser workspace
